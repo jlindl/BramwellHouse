@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Palette */
+  --deep-ink: #0A1128;
+  --warm-stone: #F5F5F0;
+  --soft-brass: #C8A165;
+  --slate-grey: #4A5568;
+  --mist: #E2E8F0;
+  --success-green: #2F855A;
+  --error-red: #9B2C2C;
+
+  /* Theme mappings */
+  --background: var(--warm-stone);
+  --foreground: var(--deep-ink);
 }
 
 @theme inline {
+  --color-deep-ink: var(--deep-ink);
+  --color-warm-stone: var(--warm-stone);
+  --color-soft-brass: var(--soft-brass);
+  --color-slate-grey: var(--slate-grey);
+  --color-mist: var(--mist);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-outfit);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes subtle-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.1);
+  }
+}
+
+/* Utility classes for animations not covered by Tailwind default config */
+.animate-fade-in {
+  animation: fade-in 1s ease-out forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up 1s ease-out forwards;
+}
+
+.animate-subtle-zoom {
+  animation: subtle-zoom 20s infinite alternate;
 }
